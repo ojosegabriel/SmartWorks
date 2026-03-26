@@ -1,0 +1,30 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "supabase:gen-types": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\gen-supabase-types.ps1",
+    "supabase:gen-types:direct": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$env:SUPABASE_ACCESS_TOKEN=(Get-Content .env.local | ?{$_ -match '^SUPABASE_ACCESS_TOKEN='} | %{$_.Split('=',2)[1].Trim().Trim('\"')}); $ref=(Get-Content .env.local | ?{$_ -match '^SUPABASE_PROJECT_REF='} | %{$_.Split('=',2)[1].Trim().Trim('\"')}); supabase gen types typescript --project-id $ref --schema public > src/lib/supabase/database.generated.types.ts\""
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.9.0",
+    "@supabase/supabase-js": "^2.100.1",
+    "next": "16.2.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.1",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

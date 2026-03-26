@@ -1,0 +1,29 @@
+# Dependências
+node_modules/
+
+# Build do Next.js
+.next/
+out/
+
+# Produção / build genérico
+build/
+
+# Variáveis de ambiente (SENSÍVEL)
+.env*
+!.env.example
+
+# Logs
+*.log
+
+# Sistema
+.DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Cache TypeScript
+*.tsbuildinfo
+
+# Vercel
+.vercel/
